@@ -36,13 +36,21 @@ export function renderCarrierChart(containerEl, existingChart, carriersData, { m
         ? ["indigo", "air_india", "air_india_express", "akasa_air", "vistara", "spicejet", "go_first", "jet_airways", "airasia_india", "others"]
         : ["indigo", "air_india", "air_india_express", "akasa_air", "spicejet", "vistara", "go_first", "jet_airways"];
 
-  const milestoneEvents = [
-    { ym: "2019-04", label: "Jet Exit" },
-    { ym: "2020-04", label: "COVID 0" },
-    { ym: "2022-08", label: "Akasa" },
-    { ym: "2023-05", label: "Go First" },
-    { ym: "2024-11", label: "Vistara Merger" },
-  ]
+  const isNarrow = typeof window !== "undefined" && window.innerWidth < 600;
+  const rawEvents = isNarrow
+    ? [
+        { ym: "2019-04", label: "Jet" },
+        { ym: "2020-04", label: "COVID 0" },
+        { ym: "2024-11", label: "Vistara" },
+      ]
+    : [
+        { ym: "2019-04", label: "Jet Exit" },
+        { ym: "2020-04", label: "COVID 0" },
+        { ym: "2022-08", label: "Akasa" },
+        { ym: "2023-05", label: "Go First" },
+        { ym: "2024-11", label: "Vistara Merger" },
+      ];
+  const milestoneEvents = rawEvents
     .filter((ev) => labels.includes(ev.ym))
     .map((ev) => ({
       xAxis: ev.ym,
@@ -129,15 +137,17 @@ export function renderCarrierChart(containerEl, existingChart, carriersData, { m
         },
       },
       legend: {
+        type: "scroll",
         top: 0,
         left: 0,
-        itemGap: 14,
+        right: 0,
+        itemGap: 12,
         icon: "roundRect",
         itemWidth: 10,
         itemHeight: 10,
-        textStyle: { color: "#3a4559", fontFamily: "Space Grotesk", fontSize: 11.5 },
+        textStyle: { color: "#3a4559", fontFamily: "Space Grotesk", fontSize: 11 },
       },
-      grid: { left: 52, right: 18, top: 64, bottom: 54 },
+      grid: { left: 46, right: 14, top: 44, bottom: 52 },
       xAxis: {
         type: "category",
         boundaryGap: false,
@@ -298,10 +308,13 @@ export function renderRouteTrendChart(containerEl, existingChart, route, recentM
             ]),
           },
           markPoint: {
-            symbolSize: 38,
+            symbol: "roundRect",
+            symbolSize: [54, 18],
+            symbolOffset: [0, -12],
             label: {
               fontFamily: "JetBrains Mono",
-              fontSize: 8.5,
+              fontSize: 9,
+              fontWeight: 700,
               color: "#fff",
               formatter: (p) => formatCompact(p.value),
             },
@@ -427,11 +440,13 @@ export function renderBlrSpotlightChart(containerEl, existingChart, blrSpotlight
         },
       },
       legend: {
+        type: "scroll",
         top: 0,
         left: 0,
-        textStyle: { color: "#3a4559", fontFamily: "Space Grotesk", fontSize: 11.5 },
+        right: 0,
+        textStyle: { color: "#3a4559", fontFamily: "Space Grotesk", fontSize: 11 },
       },
-      grid: { left: 56, right: 18, top: 44, bottom: 32 },
+      grid: { left: 50, right: 14, top: 38, bottom: 28 },
       xAxis: {
         type: "category",
         data: labels,
