@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India Skies | Interactive DGCA Aviation Traffic, Routes &amp; AI Analyst</title>
+  <meta name="description" content="Explore 142 months of real official DGCA Indian aviation data: airline market share, passenger load factors, interactive city-pair route map with Bengaluru spotlight, seasonal heatmap, and grounded AI Aviation Analyst." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-radar" aria-hidden="true"></span>
+        <div>
+          <span class="brand-title">INDIA SKIES</span>
+          <span class="brand-sub">DGCA OPEN DATA EXPLORER</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#market-share">Airlines</a>
+        <a href="#route-explorer">Route Map</a>
+        <a href="#blr-spotlight">BLR Spotlight</a>
+        <a href="#seasonality">Seasonality</a>
+        <a href="#ai-analyst">AI Analyst</a>
+        <a href="#sources">Sources</a>
+      </nav>
+      <div class="coverage-pill" id="coverage-pill">Loading DGCA data...</div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <span class="eyebrow">100% REAL OFFICIAL DGCA &amp; MoCA DATA · JAN 2015 TO OCT 2026</span>
+          <h1>Inside India's Aviation Boom, Duopoly &amp; New Air Corridors</h1>
+          <p class="hero-lead">
+            An interactive open-data observatory tracking 142 months of Indian domestic airlines, 50 airports, 220 city-pair routes, passenger load factors, and 1,300 daily civil aviation snapshots.
+          </p>
+        </div>
+
+        <!-- Live KPI Strip -->
+        <div class="kpi-grid" id="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">2025 Domestic Flyers</span>
+            <strong class="kpi-value" id="kpi-pax-2025">...</strong>
+            <span class="kpi-delta positive" id="kpi-pax-delta">Loading...</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Top-2 Duopoly (Oct 2026)</span>
+            <strong class="kpi-value" id="kpi-duopoly">...</strong>
+            <span class="kpi-delta warning" id="kpi-duopoly-sub">Loading...</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Bengaluru (BLR) 2025</span>
+            <strong class="kpi-value" id="kpi-blr">...</strong>
+            <span class="kpi-delta accent" id="kpi-blr-sub">Loading...</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Peak Single-Day Flights</span>
+            <strong class="kpi-value" id="kpi-peak-day">...</strong>
+            <span class="kpi-delta neutral" id="kpi-peak-sub">Loading...</span>
+          </article>
+        </div>
+
+        <!-- 3 Clickable Viral Spotlight Story Cards -->
+        <div class="story-strip">
+          <button class="story-card" type="button" data-story="duopoly">
+            <span class="story-badge badge-amber">STORY 01 · AIRLINES</span>
+            <h3>90.8% Duopoly &amp; Akasa's 92.6% Load Factor Crown</h3>
+            <p>IndiGo (66.2%) + Air India Group (24.5%) dominate domestic skies while Akasa Air runs India's fullest planes.</p>
+            <span class="story-cta">Inspect timeline &rarr;</span>
+          </button>
+          <button class="story-card" type="button" data-story="blr-overtake">
+            <span class="story-badge badge-sky">STORY 02 · BENGALURU</span>
+            <h3>BLR Edges Past Mumbai CSMIA in 2026 YTD</h3>
+            <p>Bengaluru nearly doubled since 2016 and reached 29.83M in Jan-Oct 2026 as Navi Mumbai absorbed 3.66M flyers.</p>
+            <span class="story-cta">Open BLR spotlight &rarr;</span>
+          </button>
+          <button class="story-card" type="button" data-story="blr-vns">
+            <span class="story-badge badge-emerald">STORY 03 · CORRIDORS</span>
+            <h3>BLR &harr; Varanasi (+280.8%) vs DEL &harr; BOM (-6.6%)</h3>
+            <p>Direct regional corridors exploded after 2019 while India's iconic Delhi-Mumbai trunk route actually shrank.</p>
+            <span class="story-cta">Zoom route on map &rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Airline Market Share & Load Factor Timeline -->
+    <section class="section" id="market-share">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">01 · CARRIER DYNAMICS</span>
+            <h2>Airline Market Share &amp; Passenger Load Factor Timeline</h2>
+            <p class="section-desc">
+              Track IndiGo's decade-long climb from 36.8% to 66.2%, the Tata Air India consolidation, Akasa Air's rise, and the exits of Jet Airways and Go First.
+            </p>
+          </div>
+          <div class="controls-group">
+            <div class="segmented" role="group" aria-label="Carrier metric">
+              <button class="seg-btn active" type="button" data-carrier-metric="share">Market Share (%)</button>
+              <button class="seg-btn" type="button" data-carrier-metric="pax">Passengers</button>
+              <button class="seg-btn" type="button" data-carrier-metric="plf">Load Factor (%)</button>
+            </div>
+            <div class="segmented" role="group" aria-label="Timeframe">
+              <button class="seg-btn active" type="button" data-carrier-range="all">2015-2026</button>
+              <button class="seg-btn" type="button" data-carrier-range="postcovid">2022-2026</button>
+              <button class="seg-btn" type="button" data-carrier-range="precovid">2015-2019</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-12">
+          <div class="card col-8">
+            <div class="card-header">
+              <h3 id="carrier-chart-title">Monthly Scheduled Domestic Market Share (%)</h3>
+              <span class="mono-tag" id="carrier-chart-range">Jan 2015 - Oct 2026</span>
+            </div>
+            <div class="chart-wrap chart-tall">
+              <canvas id="carrier-chart" aria-label="Airline Market Share Chart"></canvas>
+            </div>
+            <div class="milestone-bar">
+              <span><strong>Apr 2019:</strong> Jet Airways ceases</span>
+              <span><strong>Apr 2020:</strong> COVID 0 flights</span>
+              <span><strong>Aug 2022:</strong> Akasa Air launches</span>
+              <span><strong>May 2023:</strong> Go First ceases</span>
+              <span><strong>Nov 2024:</strong> Vistara merges into Air India</span>
+            </div>
+          </div>
+
+          <div class="card col-4 stack-card">
+            <div class="card-header">
+              <h3>Oct 2026 Market Share</h3>
+              <span class="mono-tag" id="hhi-badge">HHI ...</span>
+            </div>
+            <div class="share-bars" id="latest-share-bars"></div>
+
+            <div class="divider"></div>
+
+            <div class="card-header compact">
+              <h3>Load Factor &amp; On-Time Score</h3>
+              <span class="mono-tag">2025-2026</span>
+            </div>
+            <div class="mini-table-wrap">
+              <table class="mini-table" id="plf-otp-table">
+                <thead>
+                  <tr>
+                    <th>Airline</th>
+                    <th class="num">2025 PLF</th>
+                    <th class="num">2026 PLF</th>
+                    <th class="num">2026 OTP</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive India Airport & City-Pair Route Explorer -->
+    <section class="section" id="route-explorer">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">02 · NETWORK &amp; CITY-PAIR MAP</span>
+            <h2>Interactive India Airport &amp; City-Pair Route Explorer</h2>
+            <p class="section-desc">
+              Click any airport marker on the radar map or pick a hub below to explore its busiest corridors, fastest-growing routes, and 36-month passenger trends.
+            </p>
+          </div>
+          <div class="hub-pills" id="hub-pills" role="group" aria-label="Quick hub filters">
+            <button class="pill-btn active" type="button" data-hub="BLR">BLR Bengaluru</button>
+            <button class="pill-btn" type="button" data-hub="ALL">All India</button>
+            <button class="pill-btn" type="button" data-hub="DEL">DEL Delhi</button>
+            <button class="pill-btn" type="button" data-hub="BOM">BOM Mumbai</button>
+            <button class="pill-btn" type="button" data-hub="NMI">NMI Navi Mumbai</button>
+            <button class="pill-btn" type="button" data-hub="HYD">HYD Hyderabad</button>
+            <button class="pill-btn" type="button" data-hub="GOA">GOA Goa</button>
+          </div>
+        </div>
+
+        <div class="grid-12">
+          <!-- Left: Leaflet Interactive Map + Selected Airport Stats -->
+          <div class="card col-7 map-card">
+            <div class="card-header">
+              <h3 id="map-heading">Bengaluru (BLR) Domestic Route Network</h3>
+              <span class="mono-tag" id="map-subtag">50 Airports · 220 Major Corridors</span>
+            </div>
+            <div id="india-map" class="india-map" role="region" aria-label="Interactive Indian aviation route map"></div>
+            <div class="airport-summary-bar" id="airport-summary-bar"></div>
+          </div>
+
+          <!-- Right: Route Explorer List + 36-Month Selected Corridor Trend -->
+          <div class="card col-5 route-panel">
+            <div class="route-toolbar">
+              <div class="segmented" role="group" aria-label="Route ranking mode">
+                <button class="seg-btn active" type="button" data-route-mode="busiest">Busiest (2025)</button>
+                <button class="seg-btn" type="button" data-route-mode="fastest">Fastest Growing</button>
+                <button class="seg-btn" type="button" data-route-mode="ytd2026">2026 YTD</button>
+              </div>
+              <input
+                type="search"
+                id="route-search"
+                class="search-input"
+                placeholder="Search city or IATA (e.g. BLR-DEL, Varanasi)..."
+                aria-label="Search city-pair routes"
+              />
+            </div>
+
+            <div class="route-list" id="route-list" role="list"></div>
+
+            <div class="route-detail-box" id="route-detail-box">
+              <div class="card-header compact">
+                <div>
+                  <h3 id="selected-route-title">Select a corridor</h3>
+                  <span class="muted-small" id="selected-route-meta">36-month DGCA passenger trend</span>
+                </div>
+                <span class="mono-tag" id="selected-route-growth">...</span>
+              </div>
+              <div class="chart-wrap chart-route">
+                <canvas id="route-trend-chart" aria-label="Selected Route Trend Chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Bengaluru (BLR) Spotlight & Dual-Airport Shift -->
+    <section class="section" id="blr-spotlight">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">03 · BENGALURU &amp; METRO HUB SHIFT</span>
+            <h2>Bengaluru (BLR) Spotlight &amp; Mumbai's Dual-Airport Split</h2>
+            <p class="section-desc">
+              Bengaluru grew +94.1% from 2016 to 2025 and edged past Mumbai's primary airport (CSMIA) in Jan-Oct 2026 as Navi Mumbai Airport ramped up to 630K passengers per month.
+            </p>
+          </div>
+          <div class="segmented" role="group" aria-label="BLR comparison timeframe">
+            <button class="seg-btn active" type="button" data-blr-range="zoom2526">2025-2026 Zoom</button>
+            <button class="seg-btn" type="button" data-blr-range="decade">Full Decade (2015-2026)</button>
+          </div>
+        </div>
+
+        <div class="grid-12">
+          <div class="card col-8">
+            <div class="card-header">
+              <h3 id="blr-chart-title">Monthly Domestic Throughput: DEL vs BLR vs BOM (CSMIA) vs NMI vs HYD</h3>
+              <span class="mono-tag">Inbound + Outbound Pax</span>
+            </div>
+            <div class="chart-wrap chart-medium">
+              <canvas id="blr-spotlight-chart" aria-label="Metro Airport Throughput Comparison Chart"></canvas>
+            </div>
+          </div>
+
+          <div class="card col-4 stack-card">
+            <div class="card-header">
+              <h3>Bengaluru (BLR) Key Numbers</h3>
+              <span class="mono-tag">VOBL / BLR</span>
+            </div>
+            <div class="spotlight-stats" id="blr-key-stats"></div>
+            <div class="divider"></div>
+            <p class="callout-note" id="blr-callout-note">
+              Loading Bengaluru comparison notes...
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Seasonal Traffic Heatmap -->
+    <section class="section" id="seasonality">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">04 · SEASONALITY MATRIX</span>
+            <h2>12-Year Domestic Traffic Heatmap (2015-2026)</h2>
+            <p class="section-desc">
+              Every cell is an official DGCA monthly scheduled domestic passenger total. Spot summer peaks in May, monsoon dips in July-September, festive winter highs, and the April 2020 zero-flight lockdown.
+            </p>
+          </div>
+          <div class="heatmap-legend" aria-label="Heatmap intensity legend">
+            <span>Low</span>
+            <span class="legend-swatch sw-1"></span>
+            <span class="legend-swatch sw-2"></span>
+            <span class="legend-swatch sw-3"></span>
+            <span class="legend-swatch sw-4"></span>
+            <span class="legend-swatch sw-5"></span>
+            <span>Peak (15M+)</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="heatmap-hover-bar" id="heatmap-hover-bar">
+            Hover or click any month cell to inspect exact DGCA passengers and year-over-year change.
+          </div>
+          <div class="heatmap-scroll">
+            <div class="heatmap-grid" id="heatmap-grid" role="grid" aria-label="Monthly Indian domestic traffic heatmap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Plain-English AI Aviation Analyst -->
+    <section class="section" id="ai-analyst">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">05 · GROUNDED AI AVIATION ANALYST</span>
+            <h2>Ask Plain-English Questions on Official DGCA Data</h2>
+            <p class="section-desc">
+              Works instantly in Zero-Key Local Mode with exact cited statistics from our JSON data, or plug in a free Google Gemini API key (kept only in your browser session) for natural-language synthesis grounded strictly in verified DGCA numbers.
+            </p>
+          </div>
+          <div class="analyst-mode-box">
+            <div class="segmented" role="group" aria-label="AI Analyst engine mode">
+              <button class="seg-btn active" type="button" data-ai-mode="local">Zero-Key Local</button>
+              <button class="seg-btn" type="button" data-ai-mode="gemini">Gemini API (Optional)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card analyst-card">
+          <div class="gemini-config hidden" id="gemini-config">
+            <label for="gemini-key-input">Free Google AI Studio API Key (stored in sessionStorage only, never logged):</label>
+            <div class="gemini-input-row">
+              <input
+                type="password"
+                id="gemini-key-input"
+                class="search-input"
+                placeholder="Paste AIza... Gemini key (optional)"
+                autocomplete="off"
+              />
+              <button class="btn-secondary" type="button" id="gemini-save-btn">Save Key</button>
+              <button class="btn-ghost" type="button" id="gemini-clear-btn">Clear</button>
+            </div>
+            <span class="muted-small" id="gemini-status">Zero-Key Local Mode is active. Add a key to use Gemini 2.5 Flash grounded on verified DGCA stats.</span>
+          </div>
+
+          <form class="analyst-form" id="analyst-form">
+            <input
+              type="text"
+              id="analyst-input"
+              class="analyst-input"
+              placeholder="Ask e.g. 'How did BLR-DEL grow?' or 'Compare IndiGo vs Air India market share'"
+              aria-label="Ask an aviation question"
+            />
+            <button class="btn-primary" type="submit" id="analyst-submit">Analyze</button>
+          </form>
+
+          <div class="prompt-chips" id="prompt-chips">
+            <button class="chip" type="button" data-prompt="How did BLR-DEL grow?">How did BLR-DEL grow?</button>
+            <button class="chip" type="button" data-prompt="Compare IndiGo vs Air India market share">IndiGo vs Air India share</button>
+            <button class="chip" type="button" data-prompt="Did Bengaluru overtake Mumbai?">Did Bengaluru overtake Mumbai?</button>
+            <button class="chip" type="button" data-prompt="What are the fastest growing routes in India?">Fastest-growing routes</button>
+            <button class="chip" type="button" data-prompt="Which airline has the highest passenger load factor?">Highest load factor</button>
+            <button class="chip" type="button" data-prompt="Compare Akasa Air vs SpiceJet">Akasa Air vs SpiceJet</button>
+            <button class="chip" type="button" data-prompt="What was the peak single day for domestic flights?">Peak single day record</button>
+          </div>
+
+          <div class="analyst-output" id="analyst-output" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Data Sources, Methodology & Attribution -->
+    <section class="section" id="sources">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">06 · TRANSPARENCY &amp; METHODOLOGY</span>
+            <h2>Official Data Sources &amp; Open-Data Attribution</h2>
+          </div>
+        </div>
+
+        <div class="grid-12">
+          <div class="card col-7">
+            <h3>Primary CSV Datasets (ODbL-1.0)</h3>
+            <ul class="source-list" id="source-list"></ul>
+          </div>
+          <div class="card col-5">
+            <h3>Data Cleaning &amp; Caveats</h3>
+            <ul class="method-list">
+              <li><strong>Zero double-counting:</strong> DGCA's carrier CSV includes a summary row named <code>Total Domestic</code>; our prep script filters to <code>ScheduledDomestic</code> individual carriers only so shares sum to 100%.</li>
+              <li><strong>City canonicalization:</strong> Administrative renames (e.g., <code>MUMBAI (MUMBAI)</code>, <code>TRIVANDRUM</code>, <code>ALLAHABAD</code>, <code>VISHAKHAPATNAM</code>) are unified across 2015-2026. <strong>Navi Mumbai (NMI)</strong> is kept separate from <strong>Mumbai CSMIA (BOM)</strong> to show the 2026 dual-airport shift; <strong>Goa</strong> combines Dabolim (GOI) and Mopa (GOX).</li>
+              <li><strong>Archive gaps:</strong> DGCA's city-pair archive omits <code>2021-05</code> and <code>2024-05</code> (137 of 139 months present between Apr 2015 and Oct 2026). All figures reflect raw published totals without interpolation.</li>
+              <li><strong>Airport throughput definition:</strong> Airport volume is the sum of inbound + outbound domestic city-pair passengers (two-way throughput).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>
+        Built by <strong>Diya Bajaj</strong> (<a href="https://github.com/Diyu04" target="_blank" rel="noopener noreferrer">@Diyu04</a>) · Powered by real open civil aviation data from <a href="https://www.dgca.gov.in/" target="_blank" rel="noopener noreferrer">DGCA</a>, <a href="https://www.civilaviation.gov.in/" target="_blank" rel="noopener noreferrer">MoCA</a> &amp; <a href="https://github.com/Vonter/india-aviation-traffic" target="_blank" rel="noopener noreferrer">Vonter/india-aviation-traffic</a> (ODbL-1.0).
+      </p>
+      <a href="#top" class="back-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
