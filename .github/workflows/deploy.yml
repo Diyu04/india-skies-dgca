@@ -44,7 +44,7 @@ jobs:
           mkdir -p _site/data
           cp index.html styles.css _site/
           cp -r src _site/src
-          cp data/meta.json data/carriers.json data/routes.json _site/data/
+          cp data/meta.json data/carriers.json data/routes.json data/india-states.geo.json _site/data/
           touch _site/.nojekyll
 
       - name: Setup Pages

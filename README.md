@@ -12,10 +12,10 @@ Live Demo: **[https://diyu04.github.io/india-skies-dgca/](https://diyu04.github.
 
 ## Features
 
-- **Airline Market Share, Passenger Volume & Load Factor Timeline:** Interactive Chart.js multi-series view across 2015-2026 with timeframe toggles (Full Decade, Post-COVID, Pre-COVID), milestone callouts (Jet Airways exit, COVID April 2020 zero-month, Akasa launch, Go First exit, Vistara merger), HHI concentration index, and MoCA On-Time Performance comparison.
-- **Interactive India Airport & City-Pair Route Map:** Leaflet dark-radar map of India's top 50 domestic airports and 220 major corridors with curved flight arcs, Bengaluru (BLR) spotlight default, hub quick-filters, Busiest / Fastest-Growing / 2026 YTD rankings, live search, and a 36-month trend chart for every corridor.
-- **Bengaluru (BLR) Spotlight & Dual-Airport Shift:** Direct monthly throughput comparison of Delhi (DEL), Bengaluru (BLR), Mumbai CSMIA (BOM), Navi Mumbai (NMI), and Hyderabad (HYD).
-- **12-Year Seasonal Traffic Heatmap:** Year-by-month matrix (2015 to 2026) revealing summer May peaks (all-time record **15.39M** in May 2026), monsoon troughs, festive winter demand, and the April 2020 lockdown shock (**0** scheduled domestic passengers).
+- **Airline Market Share River, Volume & Load Factor Timeline:** Powered by **Apache ECharts 5** with a 100% stacked market-share river, interactive DataZoom timeline slider, vertical milestone markers (Jet Airways exit, COVID April 2020 zero-month, Akasa launch, Go First exit, Vistara merger), an ECharts radial HHI antitrust concentration gauge, and MoCA On-Time Performance comparison.
+- **Interactive India Airspace Map & Boarding Pass Explorer:** Apache ECharts 5 Geo map of all 35 Indian states and 50 airports with animated flying airplane trails along 220 major corridors, Bengaluru (BLR) spotlight default, hub quick-filters, Busiest / Fastest-Growing / 2026 YTD rankings, live search, and a tactile DGCA Corridor Boarding Pass with a 36-month gradient sparkline.
+- **Bengaluru (BLR) Spotlight & Dual-Airport Shift:** Direct monthly throughput comparison of Delhi (DEL), Bengaluru (BLR), Mumbai CSMIA (BOM), Navi Mumbai (NMI), and Hyderabad (HYD) with a shaded 2026 crossover band.
+- **12-Year Seasonal Traffic Heatmap:** Interactive ECharts matrix heatmap (2015 to 2026) with a draggable `visualMap` slider revealing summer May peaks (all-time record **15.39M** in May 2026), monsoon troughs, festive winter demand, and the April 2020 lockdown shock (**0** scheduled domestic passengers).
 - **Plain-English AI Aviation Analyst:** Works 100% offline in **Zero-Key Local Mode** with exact cited DGCA numbers and click-to-jump map links, plus an optional **Google Gemini API Mode** (user-supplied free API key stored only in `sessionStorage`) grounded strictly in verified JSON statistics.
 
 ## Official Data Sources & Attribution
@@ -37,13 +37,14 @@ india-skies-dgca/
 ├── data/
 │   ├── meta.json               # Exact source URLs, date ranges, headline highlights (2.2 KB)
 │   ├── carriers.json           # 142-month carrier shares, pax, PLF, HHI, heatmap, OTP (36 KB)
-│   └── routes.json             # 50 airports, 220 corridors, 36-month trends, BLR spotlight (129 KB)
+│   ├── routes.json             # 50 airports, 220 corridors, 36-month trends, BLR spotlight (129 KB)
+│   └── india-states.geo.json   # Simplified 35-state India GeoJSON for ECharts Geo map (45 KB)
 ├── scripts/
 │   └── prepare_data.py         # Reproducible CSV -> JSON aggregation pipeline (--fetch supported)
 ├── src/
-│   ├── app.js                  # UI orchestration, heatmap, AI analyst controller
-│   ├── charts.js               # Chart.js builders (carriers, route trends, BLR spotlight)
-│   ├── map.js                  # Leaflet India radar map with flight-path arcs
+│   ├── app.js                  # UI orchestration, boarding pass, AI dispatch controller
+│   ├── charts.js               # Apache ECharts 5 builders (river, HHI gauge, crossover, heatmap, sparkline)
+│   ├── map.js                  # Apache ECharts 5 Geo India flight-corridor map with animated planes
 │   ├── metrics.js              # Pure route/airport/airline ranking helpers
 │   ├── queryEngine.js          # Zero-key NLP aviation query engine + Gemini grounding builder
 │   └── format.js               # Number, percentage, and date formatters
