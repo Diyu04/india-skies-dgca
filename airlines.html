@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Airlines &amp; 90.8% Duopoly | India Skies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./index.html"><span class="brand-mark">✈</span> INDIA SKIES</a>
+      <nav class="nav-pills" aria-label="Pages">
+        <a class="nav-pill" href="./index.html">Flight Map</a>
+        <a class="nav-pill active" href="./airlines.html">Airlines</a>
+        <a class="nav-pill" href="./bengaluru.html">BLR vs BOM</a>
+        <a class="nav-pill" href="./pulse.html">Seasonality</a>
+        <a class="nav-pill" href="./ask.html">Ask AI</a>
+      </nav>
+      <button class="data-btn" type="button" id="open-sources-btn"><span class="dot-live"></span> DGCA Data</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <h1>Two Airlines, <em>90.8%</em> of the Sky</h1>
+          <span class="sub-kicker">INDIGO 66.2% · AIR INDIA GROUP 24.5% · AKASA PLF #1 (92.6%)</span>
+        </div>
+        <div class="seg" role="group" aria-label="Airline chart mode">
+          <button class="seg-btn active" type="button" data-mode="river">Share River</button>
+          <button class="seg-btn" type="button" data-mode="plf">Seat Fill (PLF)</button>
+          <button class="seg-btn" type="button" data-mode="hhi">Duopoly Gauge</button>
+        </div>
+      </div>
+
+      <div class="stage-card">
+        <div id="airlines-chart" class="stage-chart" aria-label="Indian Airline Market Share Chart"></div>
+
+        <div id="conc-panel" class="conc-panel hidden">
+          <div id="hhi-gauge" class="gauge-box" aria-label="HHI Concentration Gauge"></div>
+          <div class="bars-list" id="share-bars"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="dock" aria-label="Mobile navigation">
+    <a href="./index.html"><i>✈</i><span>Map</span></a>
+    <a class="active" href="./airlines.html"><i>◔</i><span>Airlines</span></a>
+    <a href="./bengaluru.html"><i>↗</i><span>BLR</span></a>
+    <a href="./pulse.html"><i>◎</i><span>Pulse</span></a>
+    <a href="./ask.html"><i>✦</i><span>Ask AI</span></a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" crossorigin="anonymous"></script>
+  <script type="module" src="./src/page-airlines.js"></script>
+</body>
+</html>

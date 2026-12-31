@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bengaluru vs Mumbai | India Skies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./index.html"><span class="brand-mark">✈</span> INDIA SKIES</a>
+      <nav class="nav-pills" aria-label="Pages">
+        <a class="nav-pill" href="./index.html">Flight Map</a>
+        <a class="nav-pill" href="./airlines.html">Airlines</a>
+        <a class="nav-pill active" href="./bengaluru.html">BLR vs BOM</a>
+        <a class="nav-pill" href="./pulse.html">Seasonality</a>
+        <a class="nav-pill" href="./ask.html">Ask AI</a>
+      </nav>
+      <button class="data-btn" type="button" id="open-sources-btn"><span class="dot-live"></span> DGCA Data</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <h1>Bengaluru Crosses Mumbai <em>CSMIA</em></h1>
+          <span class="sub-kicker">JAN–OCT 2026 · AS NAVI MUMBAI OPENS</span>
+        </div>
+        <div class="seg" role="group" aria-label="Timeframe">
+          <button class="seg-btn active" type="button" data-range="zoom2526">2025–26 Crossover</button>
+          <button class="seg-btn" type="button" data-range="decade">10-Year Surge</button>
+        </div>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-chip"><span>BLR 2026 YTD</span><strong class="cobalt" id="st-blr">...</strong></div>
+        <div class="stat-chip"><span>BOM CSMIA 2026</span><strong class="accent" id="st-bom">...</strong></div>
+        <div class="stat-chip"><span>NAVI MUMBAI (NEW)</span><strong class="emerald" id="st-nmi">...</strong></div>
+      </div>
+
+      <div class="stage-card">
+        <div id="blr-chart" class="stage-chart" aria-label="Bengaluru vs Mumbai Crossover Chart"></div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="dock" aria-label="Mobile navigation">
+    <a href="./index.html"><i>✈</i><span>Map</span></a>
+    <a href="./airlines.html"><i>◔</i><span>Airlines</span></a>
+    <a class="active" href="./bengaluru.html"><i>↗</i><span>BLR</span></a>
+    <a href="./pulse.html"><i>◎</i><span>Pulse</span></a>
+    <a href="./ask.html"><i>✦</i><span>Ask AI</span></a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" crossorigin="anonymous"></script>
+  <script type="module" src="./src/page-blr.js"></script>
+</body>
+</html>

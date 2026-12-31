@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ask AI Analyst | India Skies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./index.html"><span class="brand-mark">✈</span> INDIA SKIES</a>
+      <nav class="nav-pills" aria-label="Pages">
+        <a class="nav-pill" href="./index.html">Flight Map</a>
+        <a class="nav-pill" href="./airlines.html">Airlines</a>
+        <a class="nav-pill" href="./bengaluru.html">BLR vs BOM</a>
+        <a class="nav-pill" href="./pulse.html">Seasonality</a>
+        <a class="nav-pill active" href="./ask.html">Ask AI</a>
+      </nav>
+      <button class="data-btn" type="button" id="open-sources-btn"><span class="dot-live"></span> DGCA Data</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <h1>Ask <em>India Skies</em></h1>
+          <span class="sub-kicker">VERIFIED DGCA ANSWERS · ZERO API KEY NEEDED</span>
+        </div>
+        <div class="seg" role="group" aria-label="AI Engine">
+          <button class="seg-btn active" type="button" data-ai="local">Local</button>
+          <button class="seg-btn" type="button" data-ai="gemini">Gemini Key</button>
+        </div>
+      </div>
+
+      <div class="ask-shell">
+        <div class="gemini-box hidden" id="gemini-box">
+          <div class="gemini-row">
+            <input type="password" id="g-key" class="g-input" placeholder="Optional free Gemini key (sessionStorage only)" autocomplete="off" />
+            <button class="g-btn" type="button" id="g-save">Save</button>
+            <button class="g-btn ghost" type="button" id="g-clear">Clear</button>
+          </div>
+          <span class="g-hint" id="g-status">Strictly grounded on verified DGCA JSON.</span>
+        </div>
+
+        <form class="ask-form" id="ask-form">
+          <span>&gt;_</span>
+          <input type="text" id="ask-input" class="ask-input" placeholder="Ask e.g. 'How did BLR-DEL grow?'" aria-label="Ask an aviation question" />
+          <button class="ask-go" type="submit">Ask</button>
+        </form>
+
+        <div class="chip-row" id="chips">
+          <button class="chip" type="button" data-q="How did BLR-DEL grow?">BLR-DEL</button>
+          <button class="chip" type="button" data-q="Compare IndiGo vs Air India market share">IndiGo vs AI</button>
+          <button class="chip" type="button" data-q="Did Bengaluru overtake Mumbai?">BLR vs BOM</button>
+          <button class="chip" type="button" data-q="What are the fastest growing routes in India?">Fastest Routes</button>
+          <button class="chip" type="button" data-q="Which airline has the highest passenger load factor?">Load Factor</button>
+          <button class="chip" type="button" data-q="What was the peak single day for domestic flights?">Peak Day</button>
+        </div>
+
+        <div class="ans-card" id="ans-card" aria-live="polite"></div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="dock" aria-label="Mobile navigation">
+    <a href="./index.html"><i>✈</i><span>Map</span></a>
+    <a href="./airlines.html"><i>◔</i><span>Airlines</span></a>
+    <a href="./bengaluru.html"><i>↗</i><span>BLR</span></a>
+    <a href="./pulse.html"><i>◎</i><span>Pulse</span></a>
+    <a class="active" href="./ask.html"><i>✦</i><span>Ask AI</span></a>
+  </nav>
+
+  <script type="module" src="./src/page-ask.js"></script>
+</body>
+</html>

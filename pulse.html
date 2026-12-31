@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Seasonal Pulse | India Skies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./index.html"><span class="brand-mark">✈</span> INDIA SKIES</a>
+      <nav class="nav-pills" aria-label="Pages">
+        <a class="nav-pill" href="./index.html">Flight Map</a>
+        <a class="nav-pill" href="./airlines.html">Airlines</a>
+        <a class="nav-pill" href="./bengaluru.html">BLR vs BOM</a>
+        <a class="nav-pill active" href="./pulse.html">Seasonality</a>
+        <a class="nav-pill" href="./ask.html">Ask AI</a>
+      </nav>
+      <button class="data-btn" type="button" id="open-sources-btn"><span class="dot-live"></span> DGCA Data</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <h1>The Rhythm of <em>Indian Flying</em></h1>
+          <span class="sub-kicker">RECORD MONTH: MAY 2026 (15.39M) · PEAK DAY: 545.8K (19 APR '26)</span>
+        </div>
+        <div class="seg" role="group" aria-label="Seasonal view">
+          <button class="seg-btn active" type="button" data-mode="clock">Seasonal Clock</button>
+          <button class="seg-btn" type="button" data-mode="grid">12-Year Grid</button>
+        </div>
+      </div>
+
+      <div class="stage-card">
+        <div id="clock-chart" class="stage-chart" aria-label="12-Month Polar Flight Clock"></div>
+        <div id="grid-wrap" class="heatmap-wrap hidden">
+          <div id="grid-chart" class="heatmap-canvas" aria-label="12-Year Traffic Heatmap"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="dock" aria-label="Mobile navigation">
+    <a href="./index.html"><i>✈</i><span>Map</span></a>
+    <a href="./airlines.html"><i>◔</i><span>Airlines</span></a>
+    <a href="./bengaluru.html"><i>↗</i><span>BLR</span></a>
+    <a class="active" href="./pulse.html"><i>◎</i><span>Pulse</span></a>
+    <a href="./ask.html"><i>✦</i><span>Ask AI</span></a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" crossorigin="anonymous"></script>
+  <script type="module" src="./src/page-pulse.js"></script>
+</body>
+</html>

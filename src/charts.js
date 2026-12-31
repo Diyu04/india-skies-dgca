@@ -39,9 +39,8 @@ export function renderCarrierChart(containerEl, existingChart, carriersData, { m
   const isNarrow = typeof window !== "undefined" && window.innerWidth < 600;
   const rawEvents = isNarrow
     ? [
-        { ym: "2019-04", label: "Jet" },
         { ym: "2020-04", label: "COVID 0" },
-        { ym: "2024-11", label: "Vistara" },
+        { ym: "2024-11", label: "Vistara Merger" },
       ]
     : [
         { ym: "2019-04", label: "Jet Exit" },
@@ -272,24 +271,23 @@ export function renderRouteTrendChart(containerEl, existingChart, route, recentM
           return p ? `${formatMonth(p.axisValue)}<br/><strong>${formatExact(p.value)} pax</strong>` : "";
         },
       },
-      grid: { left: 46, right: 14, top: 24, bottom: 22 },
+      grid: { left: 10, right: 10, top: 24, bottom: 18 },
       xAxis: {
         type: "category",
         boundaryGap: false,
         data: recentMonths,
-        axisLine: { lineStyle: { color: "rgba(13, 19, 33, 0.2)" } },
-        axisLabel: { color: "#667085", fontFamily: "JetBrains Mono", fontSize: 9.5 },
+        axisLine: { show: false },
+        axisTick: { show: false },
+        axisLabel: {
+          color: "#6c778b",
+          fontFamily: "JetBrains Mono",
+          fontSize: 8.5,
+          interval: 11,
+        },
       },
       yAxis: {
         type: "value",
-        splitNumber: 3,
-        splitLine: { lineStyle: { color: "rgba(13, 19, 33, 0.08)", type: "dashed" } },
-        axisLabel: {
-          color: "#667085",
-          fontFamily: "JetBrains Mono",
-          fontSize: 9.5,
-          formatter: (v) => formatCompact(v),
-        },
+        show: false,
       },
       series: [
         {
@@ -464,6 +462,106 @@ export function renderBlrSpotlightChart(containerEl, existingChart, blrSpotlight
         },
       },
       series,
+    },
+    true
+  );
+
+  return chart;
+}
+
+export function renderSeasonalClock(containerEl, existingChart, carriersData) {
+  const chart = existingChart || window.echarts.init(containerEl, null, { renderer: "canvas" });
+  const targetYears = new Set(["2023", "2024", "2025"]);
+  const sums = Array(12).fill(0);
+  const counts = Array(12).fill(0);
+  for (const row of carriersData.heatmap) {
+    if (!targetYears.has(row.year)) continue;
+    row.months.forEach((v, i) => {
+      if (v !== null && v > 0) {
+        sums[i] += v;
+        counts[i] += 1;
+      }
+    });
+  }
+  const avg2325 = sums.map((s, i) => (counts[i] ? Math.round(s / counts[i]) : 0));
+  const row2025 = carriersData.heatmap.find((r) => r.year === "2025")?.months || [];
+  const row2026 = carriersData.heatmap.find((r) => r.year === "2026")?.months || [];
+
+  chart.setOption(
+    {
+      animationDuration: 650,
+      tooltip: {
+        trigger: "item",
+        backgroundColor: "rgba(13, 19, 33, 0.96)",
+        borderColor: "#e64825",
+        textStyle: { color: "#f8fafc", fontFamily: "Space Grotesk", fontSize: 12 },
+        formatter: (p) =>
+          `<strong style="color:#fbbf24">${p.name} · ${p.seriesName}</strong><br/>${formatCompact(p.value)} domestic flyers`,
+      },
+      legend: {
+        bottom: 4,
+        textStyle: { color: "#3a4559", fontFamily: "Space Grotesk", fontSize: 11.5 },
+      },
+      polar: { radius: ["18%", "76%"], center: ["50%", "47%"] },
+      angleAxis: {
+        type: "category",
+        data: MONTH_NAMES,
+        startAngle: 90,
+        axisLine: { lineStyle: { color: "rgba(13, 19, 33, 0.2)" } },
+        axisLabel: { color: "#0d1321", fontFamily: "JetBrains Mono", fontWeight: 700, fontSize: 11 },
+      },
+      radiusAxis: {
+        min: 9_000_000,
+        max: 16_000_000,
+        splitNumber: 3,
+        axisLine: { show: false },
+        axisTick: { show: false },
+        splitLine: { lineStyle: { color: "rgba(13, 19, 33, 0.1)", type: "dashed" } },
+        axisLabel: {
+          color: "#6c778b",
+          fontFamily: "JetBrains Mono",
+          fontSize: 9.5,
+          formatter: (v) => `${(v / 1e6).toFixed(0)}M`,
+        },
+      },
+      series: [
+        {
+          name: "2023–25 Avg",
+          type: "bar",
+          coordinateSystem: "polar",
+          roundCap: true,
+          itemStyle: {
+            color: (p) => {
+              const v = p.value;
+              if (v >= 13_800_000) return "#e64825";
+              if (v >= 13_000_000) return "#f59e0b";
+              return "#1b4dff";
+            },
+            opacity: 0.88,
+          },
+          data: avg2325,
+        },
+        {
+          name: "2026 Actual",
+          type: "line",
+          coordinateSystem: "polar",
+          smooth: true,
+          symbolSize: 7,
+          lineStyle: { color: "#0d1321", width: 2.5 },
+          itemStyle: { color: "#0d1321" },
+          data: row2026.map((v) => (v === null ? null : v)),
+        },
+        {
+          name: "2025 Actual",
+          type: "line",
+          coordinateSystem: "polar",
+          smooth: true,
+          showSymbol: false,
+          lineStyle: { color: "#0f9d76", width: 1.8, type: "dashed" },
+          itemStyle: { color: "#0f9d76" },
+          data: row2025,
+        },
+      ],
     },
     true
   );
