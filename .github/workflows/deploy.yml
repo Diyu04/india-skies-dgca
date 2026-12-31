@@ -41,9 +41,10 @@ jobs:
 
       - name: Assemble static site artifact
         run: |
-          mkdir -p _site/data
+          mkdir -p _site/data _site/assets
           cp index.html airlines.html bengaluru.html pulse.html ask.html styles.css _site/
           cp -r src _site/src
+          cp -r assets/* _site/assets/
           cp data/meta.json data/carriers.json data/routes.json data/india-states.geo.json _site/data/
           touch _site/.nojekyll
 
